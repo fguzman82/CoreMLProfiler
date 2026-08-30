@@ -385,7 +385,7 @@ struct ContentView: View {
                         start_time: full ? (row["start_time"] as? Double ?? 0.0) : 0.0,
                         end_time: full ? (row["end_time"] as? Double ?? 0.0) : 0.0,
                         op_time: full ? (row["op_time"] as? Double ?? 0.0) : 0.0,
-                        ane_msg: row["validationMessages"] as? String ?? ""
+                        ane_msg: (row["validationMessages"] as? String) ?? ((row["validationMessages"] as? [String: String])?.values.joined(separator: "\n")) ?? ""
                     )
                 }
                 
